@@ -68,5 +68,19 @@
     "description": "",
     "framed": false,
     "prints": false
+  },
+  {
+    "src": "/work/landscapes/where-the-light-returns.webp",
+    "title": "Where the Light Returns",
+    "year": 2026,
+    "medium": "Acrylic on Canvas",
+    "width": 70,
+    "height": 30,
+    "orientation": "landscape",
+    "price": null,
+    "status": "sold",
+    "description": "",
+    "framed": false,
+    "prints": false
   }
 ]
