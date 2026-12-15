@@ -3,6 +3,7 @@
 import { useState, useEffect, useCallback } from "react";
 import Image from "next/image";
 import { FiX, FiChevronLeft, FiChevronRight } from "react-icons/fi";
+import { paintingAlt as altText, paintingId } from "@/lib/painting-utils";
 
 export type Painting = {
   src: string;
@@ -23,12 +24,6 @@ type Props = {
   paintings: Painting[];
   thumbnailAspect?: "square" | "portrait" | "landscape";
 };
-
-function altText(p: Painting) {
-  return [p.title, p.medium?.toLowerCase(), "painting by Michelle R. Wilson"]
-    .filter(Boolean)
-    .join(", ");
-}
 
 const aspectClass = {
   square: "aspect-square",
@@ -95,7 +90,8 @@ export default function SeriesGallery({
         {paintings.map((p, i) => (
           <button
             key={`${p.title}-${i}`}
-            className="flex flex-col text-left group cursor-pointer"
+            id={paintingId(p)}
+            className="flex flex-col text-left group cursor-pointer scroll-mt-28"
             onClick={() => setSelected(i)}
             aria-label={`View ${p.title}`}
           >
