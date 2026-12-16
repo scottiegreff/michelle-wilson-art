@@ -98,7 +98,7 @@ export default function ArtworkCarousel({ items }: { items: CarouselItem[] }) {
     <section
       aria-roledescription="carousel"
       aria-label="Selected paintings"
-      className="mx-auto max-w-7xl px-6 md:px-10 lg:px-16 py-16 md:py-24"
+      className="mx-auto max-w-7xl px-6 md:px-10 lg:px-16 pt-16 md:pt-24 pb-10 md:pb-14"
       onPointerEnter={(e) => e.pointerType === "mouse" && setHovering(true)}
       onPointerLeave={(e) => e.pointerType === "mouse" && setHovering(false)}
       onFocus={(e) => {
