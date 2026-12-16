@@ -36,7 +36,7 @@ export default function AboutPage() {
                 height={768}
                 loading="eager"
                 fetchPriority="high"
-                sizes="(min-width: 1024px) 45vw, 100vw"
+                sizes="(min-width: 1280px) 540px, (min-width: 1024px) 45vw, 100vw"
                 className="block w-full h-auto"
               />
               <figcaption className={caption}>
@@ -68,11 +68,11 @@ export default function AboutPage() {
             {/* Portrait sits right on desktop, above its passage on mobile */}
             <figure className="lg:order-last">
               <Image
-                src="/about/grandpa-portrait.webp"
+                src="/work/portraits/grandpa.webp"
                 alt="Grandpa, an oil portrait by Michelle R. Wilson of her grandfather smiling in glasses and a ball cap against a green, softly tiled background"
-                width={1062}
-                height={740}
-                sizes="(min-width: 1024px) 45vw, 100vw"
+                width={2000}
+                height={1394}
+                sizes="(min-width: 1280px) 540px, (min-width: 1024px) 45vw, 100vw"
                 className="block w-full h-auto"
               />
               <figcaption className={caption}>
