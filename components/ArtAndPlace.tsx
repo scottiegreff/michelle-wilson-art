@@ -18,7 +18,7 @@ export default function ArtAndPlace() {
         </div>
       </div>
 
-      {/* One full-width interior image, uncropped, within the page margins */}
+      {/* One interior image, uncropped and centred: full width on phones, 90% from tablet up */}
       <div className="mt-14 md:mt-20 mx-auto max-w-7xl px-6 md:px-10 lg:px-16">
         <Image
           src="/art-and-place/backstage-1-fireplace.webp"
@@ -26,8 +26,8 @@ export default function ArtAndPlace() {
           width={1536}
           height={1024}
           quality={90}
-          sizes="(min-width: 1280px) 1152px, 100vw"
-          className="block w-full h-auto"
+          sizes="(min-width: 1280px) 1037px, (min-width: 768px) 90vw, 100vw"
+          className="block w-full h-auto md:w-[90%] md:mx-auto"
         />
       </div>
 
