@@ -15,7 +15,19 @@ export type StudioNote = {
   image?: { src: string; alt: string };
 };
 
+// Newest first: this order is the order on the Studio Notes page.
 export const studioNotes: StudioNote[] = [
+  {
+    slug: "in-the-quiet-of-winter",
+    title: "In the Quiet of Winter",
+    published: "2026-12-22",
+    publishedLabel: "December 22, 2026",
+    excerpt: "A reflection on time, nature and creativity.",
+    image: {
+      src: "/work/returning/threshold.webp",
+      alt: "Threshold, an acrylic painting by Michelle R. Wilson of a timber-clad pavilion with white lounge seating opening onto a pale terrace and pool, framed by tall evergreens under a soft grey sky",
+    },
+  },
   {
     slug: "on-beginning-returning",
     title: "On Beginning Returning",

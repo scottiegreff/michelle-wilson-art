@@ -50,7 +50,7 @@ export default function AboutPage() {
               </p>
               <p className={p}>
                 My paintings are shaped by the places I encounter, the
-                experiences that move me and a growing appreciation for the
+                experiences that move me and an unending appreciation for the
                 beauty and complexity of the natural world.
               </p>
               <p className={p}>
