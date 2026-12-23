@@ -18,7 +18,7 @@ export default function CollectorReflectionStory({
     <article
       id={r.id}
       aria-labelledby={`${r.id}-title`}
-      className="scroll-mt-24 border-t border-sienna pt-16 md:pt-20"
+      className="scroll-mt-24 border-t border-muted pt-16 md:pt-20"
     >
       <header className="max-w-2xl">
         <h2
@@ -76,12 +76,12 @@ export default function CollectorReflectionStory({
 
       <figure className="mt-12 md:mt-16 max-w-3xl">
         {!quoted && <p className={`${eyebrowClass} mb-4`}>An artist&rsquo;s recollection</p>}
-        <blockquote className="border-l border-sienna pl-6 md:pl-8">
+        <blockquote className="border-l border-muted pl-6 md:pl-8">
           <p className="font-serif italic font-light text-2xl md:text-3xl leading-snug text-foreground">
             {quoted ? <>&ldquo;{r.pullQuote}&rdquo;</> : r.pullQuote}
           </p>
         </blockquote>
-        <figcaption className="mt-4 pl-6 md:pl-8 font-sans font-light text-xs tracking-[0.2em] uppercase text-umber">
+        <figcaption className="mt-4 pl-6 md:pl-8 font-sans font-light text-xs tracking-[0.2em] uppercase text-accent">
           {r.attribution}
         </figcaption>
       </figure>
@@ -103,7 +103,7 @@ export default function CollectorReflectionStory({
               {paragraph}
             </p>
           ))}
-          <p className="mt-2 font-sans font-light text-xs tracking-[0.2em] uppercase text-umber">
+          <p className="mt-2 font-sans font-light text-xs tracking-[0.2em] uppercase text-accent">
             {r.attribution}
           </p>
         </div>

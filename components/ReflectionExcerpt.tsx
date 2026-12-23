@@ -60,7 +60,7 @@ export default function ReflectionExcerpt({
             {quoted ? <>&ldquo;{r.pullQuote}&rdquo;</> : r.pullQuote}
           </p>
         </blockquote>
-        <figcaption className="mt-5 font-sans font-light text-xs tracking-[0.2em] uppercase text-umber">
+        <figcaption className="mt-5 font-sans font-light text-xs tracking-[0.2em] uppercase text-accent">
           {r.attribution}
         </figcaption>
       </figure>

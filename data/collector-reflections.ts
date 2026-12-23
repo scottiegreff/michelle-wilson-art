@@ -35,7 +35,7 @@ export type CollectorReflection = {
   attribution: string;
   /** "purchase" is an existing painting bought; only these appear on Original Paintings. */
   kind: "commission" | "purchase" | "artist-recollection";
-  /** e.g. "Acrylic on canvas · 30 × 70 in. · 2026" */
+  /** Width × height, as elsewhere on the site, e.g. "Acrylic on canvas · 70 × 30 in. · 2026" */
   artworkDetails?: string;
   /** The artwork's place in the portfolio, if it has one. */
   portfolioHref?: string;
@@ -55,7 +55,7 @@ const reflections: CollectorReflection[] = [
     context: "Private commission inspired by a memory of Florence",
     attribution: "Ray & Connie Kastning",
     kind: "commission",
-    artworkDetails: "Acrylic on canvas · 30 × 70 in. · 2026",
+    artworkDetails: "Acrylic on canvas · 70 × 30 in. · 2026",
     portfolioHref: "/work/landscapes#where-the-light-returns",
     images: [
       {
@@ -84,9 +84,9 @@ const reflections: CollectorReflection[] = [
     published: true,
   },
   {
-    // Not yet public: waiting on Marnie's permission for her words, the
-    // portraits and the attribution, and on Michelle confirming that these
-    // are the two portraits of Marnie's boys.
+    // Historical portraits: shown on Collector Reflections only, never as an
+    // invitation for new portrait commissions (no featuredOn placements).
+    // Michelle confirmed the two portraits; Marnie approved her words.
     id: "two-portraits",
     title: "Two portraits, a lifetime of memories",
     context: "Private portrait commissions",
@@ -113,7 +113,7 @@ const reflections: CollectorReflection[] = [
       "To this day, these portraits remain two of my most treasured possessions. I look at them every day and am transported back to those precious years when my boys were little. Michelle captured every detail with such incredible skill and care, right down to the sparkle in their eyes. Their likeness was remarkable, and she somehow managed to capture not only their sweet little faces but also the essence of who they were at that age.",
       "These portraits are so much more than beautiful pieces of art to me. They are precious memories preserved on canvas, and I will cherish them for the rest of my life. I am forever grateful to Michelle for creating something so meaningful and timeless.”",
     ],
-    published: false,
+    published: true,
   },
 ];
 
