@@ -19,8 +19,11 @@ const series: { href: string; paintings: Painting[] }[] = [
   { href: "/work/figure-portrait", paintings: portraits as Painting[] },
 ];
 
-/** Finds a painting by exact title or image path; throws if none or several match. */
-function findPainting(entry: string) {
+/**
+ * Finds a painting by exact title or image path, with the page that shows it.
+ * Throws if none or several match, naming `usedIn` so a typo stops the build.
+ */
+export function findPainting(entry: string, usedIn = "data/home-carousel.ts") {
   const matches = series.flatMap((s) =>
     s.paintings
       .filter((p) => p.title === entry || p.src === entry)
@@ -29,18 +32,29 @@ function findPainting(entry: string) {
   if (matches.length === 1) return matches[0];
   throw new Error(
     matches.length === 0
-      ? `Homepage carousel: no painting titled "${entry}". Check the spelling in data/home-carousel.ts.`
-      : `Homepage carousel: several paintings are titled "${entry}". Use its image path in data/home-carousel.ts instead.`
+      ? `${usedIn}: no painting titled "${entry}". Check the spelling.`
+      : `${usedIn}: several paintings are titled "${entry}". Use its image path instead.`
   );
+}
+
+/** The painting on its series page, e.g. /work/landscapes#pacific-shore */
+export function paintingHref({ painting, href }: ReturnType<typeof findPainting>) {
+  return `${href}#${paintingId(painting)}`;
+}
+
+/** "Acrylic on Canvas · 40″ × 30″ · 2011" */
+export function paintingDetails(p: Painting) {
+  const size = p.width && p.height ? `${p.width}″ × ${p.height}″` : null;
+  return [p.medium, size, p.year].filter(Boolean).join(" · ");
 }
 
 export function getHomeCarouselItems(): CarouselItem[] {
   return homeCarousel.map((entry) => {
-    const { painting, href } = findPainting(entry);
+    const found = findPainting(entry);
     return {
-      src: painting.src,
-      alt: paintingAlt(painting),
-      href: `${href}#${paintingId(painting)}`,
+      src: found.painting.src,
+      alt: paintingAlt(found.painting),
+      href: paintingHref(found),
     };
   });
 }

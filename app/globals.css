@@ -6,6 +6,10 @@
   --accent: #4A5568;
   --muted: #E2E8F0;
   --nav-bg: rgba(248, 249, 250, 0.93);
+  /* Warm palette, as in the footer: Warm Blush, Deep Umber, Pale Sienna */
+  --blush: #FAF3EE;
+  --umber: #3D2A20;
+  --sienna: #E8D7CD;
 }
 
 @theme inline {
@@ -13,6 +17,9 @@
   --color-foreground: var(--foreground);
   --color-accent: var(--accent);
   --color-muted: var(--muted);
+  --color-blush: var(--blush);
+  --color-umber: var(--umber);
+  --color-sienna: var(--sienna);
   --font-serif: var(--font-cormorant);
   --font-sans: var(--font-dm-sans);
 }

@@ -1,20 +1,8 @@
 "use client";
 
 import { useState } from "react";
-import { FaEnvelope, FaInstagram } from "react-icons/fa";
-
-const INSTAGRAM_URL = "https://www.instagram.com/michelle.r.wilson";
-
-const inquiryTypes = [
-  { value: "", label: "Select a type" },
-  { value: "original-artwork", label: "Original artwork" },
-  { value: "commission", label: "Commission" },
-  { value: "art-rental-staging", label: "Art rental or staging" },
-  { value: "studio-visit", label: "Studio visit" },
-  { value: "gallery-press-curatorial", label: "Gallery, press or curatorial inquiry" },
-  { value: "collaboration", label: "Collaboration" },
-  { value: "other", label: "Other" },
-];
+import { useSearchParams } from "next/navigation";
+import { inquiryTypes, isInquiryType, type InquiryType } from "@/lib/inquiries";
 
 type FormState = {
   name: string;
@@ -23,11 +11,15 @@ type FormState = {
   message: string;
 };
 
-export default function InquiriesForm() {
+/**
+ * The form on /inquiries, as rendered on the server and before the URL is read.
+ * Use <InquiriesFormFromUrl /> on the page; this is its fallback.
+ */
+export default function InquiriesForm({ initialType = "" }: { initialType?: InquiryType | "" }) {
   const [form, setForm] = useState<FormState>({
     name: "",
     email: "",
-    type: "",
+    type: initialType,
     message: "",
   });
   const [status, setStatus] = useState<"idle" | "sending" | "sent" | "error">("idle");
@@ -75,121 +67,7 @@ export default function InquiriesForm() {
   }
 
   return (
-    <div className="flex flex-col gap-16">
-
-      {/* ── Top: two columns ─────────────────────────── */}
-      <div className="grid grid-cols-1 lg:grid-cols-2 gap-16 lg:gap-24 items-start">
-
-        {/* Left: intro + contact */}
-        <div className="flex flex-col gap-8">
-          <div>
-            <h1 className="font-serif font-light text-4xl sm:text-5xl leading-tight tracking-tight text-foreground">
-              Inquiries
-            </h1>
-            <div className="mt-5 flex flex-col gap-4">
-              <p className="font-serif font-light text-lg text-foreground leading-relaxed">
-                Thank you for your interest in my work.
-              </p>
-              <p className="font-serif font-light text-lg text-foreground leading-relaxed">
-                I welcome inquiries about original paintings, commissions,
-                studio visits and opportunities for collaboration.
-              </p>
-            </div>
-          </div>
-
-          <div className="w-10 h-px bg-muted" />
-
-          <div className="flex flex-col gap-4">
-            <p className="font-serif font-light text-base text-foreground">
-              You can contact me directly at:
-            </p>
-            <a
-              href="mailto:studio@michellewilson.art"
-              className="flex items-center gap-3 group w-fit"
-            >
-              <FaEnvelope
-                size={15}
-                className="text-accent group-hover:text-foreground transition-colors shrink-0"
-              />
-              <span className="font-sans font-light text-sm text-accent group-hover:text-foreground transition-colors">
-                studio@michellewilson.art
-              </span>
-            </a>
-            <a
-              href={INSTAGRAM_URL}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="flex items-center gap-3 group w-fit"
-            >
-              <FaInstagram
-                size={15}
-                className="text-accent group-hover:text-foreground transition-colors shrink-0"
-              />
-              <span className="font-sans font-light text-sm text-accent group-hover:text-foreground transition-colors">
-                @michelle.r.wilson
-              </span>
-            </a>
-            <p className="font-serif font-light text-base text-foreground">
-              Or use the form below.
-            </p>
-          </div>
-
-          <div>
-            <p className="font-sans font-light text-xs tracking-[0.2em] uppercase text-accent">
-              Vancouver, BC — Canada
-            </p>
-            <p className="mt-1 font-sans font-light text-xs tracking-[0.2em] uppercase text-accent">
-              michellewilson.art
-            </p>
-          </div>
-        </div>
-
-        {/* Right: category descriptions */}
-        <div className="flex flex-col gap-7">
-          <div>
-            <h2 className="font-sans font-light text-[10px] tracking-[0.25em] uppercase text-accent mb-2">
-              Original Paintings
-            </h2>
-            <p className="font-serif font-light text-sm leading-relaxed text-foreground">
-              For information about available works, pricing and purchasing, please get in touch.
-            </p>
-          </div>
-          <div>
-            <h2 className="font-sans font-light text-[10px] tracking-[0.25em] uppercase text-accent mb-2">
-              Commissions
-            </h2>
-            <p className="font-serif font-light text-sm leading-relaxed text-foreground">
-              Each commission begins with a thoughtful conversation about what you&rsquo;re drawn to and what you have in mind.
-            </p>
-          </div>
-          <div>
-            <h2 className="font-sans font-light text-[10px] tracking-[0.25em] uppercase text-accent mb-2">
-              Art Rental &amp; Staging
-            </h2>
-            <p className="font-serif font-light text-sm leading-relaxed text-foreground">
-              Please contact me to discuss the availability of artwork for rental, interior design or staging projects.
-            </p>
-          </div>
-          <div>
-            <h2 className="font-sans font-light text-[10px] tracking-[0.25em] uppercase text-accent mb-2">
-              Studio Visits
-            </h2>
-            <p className="font-serif font-light text-sm leading-relaxed text-foreground">
-              Available by appointment in Vancouver, BC.
-            </p>
-          </div>
-          <div>
-            <h2 className="font-sans font-light text-[10px] tracking-[0.25em] uppercase text-accent mb-2">
-              Collaborations
-            </h2>
-            <p className="font-serif font-light text-sm leading-relaxed text-foreground">
-              I welcome inquiries from galleries, curators, designers, architects and others interested in creative collaboration.
-            </p>
-          </div>
-        </div>
-      </div>
-
-      {/* ── Bottom: form (full width) ─────────────────── */}
+    <div id="inquiry-form" className="scroll-mt-24">
       <div className="border-t border-muted pt-16">
         {status === "sent" ? (
           <div className="py-16 text-center" role="status">
@@ -251,8 +129,11 @@ export default function InquiriesForm() {
                 onChange={handleChange}
                 className="w-full bg-transparent border-b border-muted focus:border-foreground outline-none pb-2.5 font-sans font-light text-sm text-foreground transition-colors appearance-none cursor-pointer"
               >
+                <option value="" disabled>
+                  Select a type
+                </option>
                 {inquiryTypes.map((t) => (
-                  <option key={t.value} value={t.value} disabled={t.value === ""}>
+                  <option key={t.value} value={t.value}>
                     {t.label}
                   </option>
                 ))}
@@ -301,4 +182,14 @@ export default function InquiriesForm() {
       </div>
     </div>
   );
+}
+
+/**
+ * The form with its inquiry type taken from the URL, e.g.
+ * /inquiries?type=commission#inquiry-form (see inquiryFormHref).
+ * Render inside <Suspense fallback={<InquiriesForm />}>.
+ */
+export function InquiriesFormFromUrl() {
+  const type = useSearchParams().get("type");
+  return <InquiriesForm initialType={isInquiryType(type) ? type : ""} />;
 }

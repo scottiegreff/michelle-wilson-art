@@ -4,7 +4,9 @@ import NavBar from "@/components/NavBar";
 import Footer from "@/components/Footer";
 import SeriesGallery, { type Painting } from "@/components/SeriesGallery";
 import paintingsData from "@/data/paintings/landscapes.json";
+import { reflectionHref } from "@/data/collector-reflections";
 const paintings = paintingsData as Painting[];
+const florenceReflection = reflectionHref("where-the-light-returns");
 
 export const metadata: Metadata = {
   title: "Landscapes — Michelle R. Wilson",
@@ -38,6 +40,15 @@ export default function LandscapesPage() {
           </div>
 
           <SeriesGallery paintings={paintings} thumbnailAspect="square" />
+
+          {florenceReflection && (
+            <Link
+              href={florenceReflection}
+              className="inline-block mt-12 font-serif font-light text-base text-accent hover:text-foreground transition-colors"
+            >
+              Read the collector reflection on <em>Where the Light Returns</em> →
+            </Link>
+          )}
 
           {/* CTA */}
           <div className="mt-16 pt-10 border-t border-muted flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">

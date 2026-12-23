@@ -1,17 +1,8 @@
 import { NextRequest, NextResponse } from "next/server";
 import { Resend } from "resend";
+import { inquiryLabel } from "@/lib/inquiries";
 
 const resend = new Resend(process.env.RESEND_API_KEY);
-
-const INQUIRY_LABELS: Record<string, string> = {
-  "original-artwork": "Original artwork",
-  commission: "Commission",
-  "art-rental-staging": "Art rental or staging",
-  "studio-visit": "Studio visit",
-  "gallery-press-curatorial": "Gallery, press or curatorial inquiry",
-  collaboration: "Collaboration",
-  other: "Other",
-};
 
 function escapeHtml(value: unknown) {
   return String(value)
@@ -29,7 +20,8 @@ export async function POST(req: NextRequest) {
     return NextResponse.json({ error: "Missing fields" }, { status: 400 });
   }
 
-  const label = escapeHtml(INQUIRY_LABELS[type] ?? type);
+  const typeLabel = inquiryLabel(String(type)) ?? String(type);
+  const label = escapeHtml(typeLabel);
   const safeName = escapeHtml(name);
   const safeEmail = escapeHtml(email);
   const safeMessage = escapeHtml(message);
@@ -38,7 +30,7 @@ export async function POST(req: NextRequest) {
     from: "Michelle R. Wilson Studio <studio@michellewilson.art>",
     to: "studio@michellewilson.art",
     replyTo: email,
-    subject: `New inquiry: ${INQUIRY_LABELS[type] ?? String(type)} — ${String(name)}`,
+    subject: `New inquiry: ${typeLabel} — ${String(name)}`,
     html: `
       <div style="font-family: Georgia, serif; max-width: 600px; color: #1a1a1a;">
         <h2 style="font-weight: 400; font-size: 24px; margin-bottom: 4px;">${label}</h2>

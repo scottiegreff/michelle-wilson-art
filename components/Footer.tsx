@@ -8,6 +8,7 @@ const navLinks = [
   { label: "About", href: "/about" },
   { label: "Studio Notes", href: "/studio-notes" },
   { label: "Inquiries", href: "/inquiries" },
+  { label: "Collector Reflections", href: "/collector-reflections" },
 ];
 
 export default function Footer() {
